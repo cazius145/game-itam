@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  background: url('GAMBAR.jpg') no-repeat center center;
+  background-size: cover;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* UI */
+#ui {
+  font-size: 14px;
+  z-index: 2;
+  position: relative;
+}
+
+/* GAME AREA */
+#gameArea {
+  width: min(95vw, 420px);
+  height: min(60vh, 420px);
+  border: 3px solid #f3f315; /* Garis kuning neon */
+  margin: 10px auto;
+  position: relative;
+  overflow: hidden;
+
+  background: rgb(155, 0, 175); /* kotak biru neon */
+  box-shadow: 0 0 20px rgb(217, 0, 255), 0 0 40px rgb(193, 9, 235) inset;
+  border-radius: 10px;
+}
+
+/* Overlay supaya target jelas */
+#gameArea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+  pointer-events: none;
+}
+
+/* TARGET */
+#target {
+  width: 60px;
+  position: absolute;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s;
+  z-index: 2;
+}
+
+/* GAME OVER */
+#gameOverScreen {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+#gameOverScreen h1 {
+  color: #ff073a; /* merah neon */
+  font-size: 36px;
+  text-shadow: 0 0 10px #ff073a, 0 0 20px #ff073a;
+  animation: shake 0.3s infinite;
+}
+
+#gameOverScreen button {
+  padding: 12px 20px;
+  font-size: 16px;
+  background: #1c1cff;
+  color: #fff;
+  border: 2px solid #f3f315;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #1c1cff, 0 0 20px #f3f315 inset;
+  cursor: pointer;
+}
+
+/* START BUTTON */
+#startBtn {
+  padding: 12px 20px;
+  font-size: 16px;
+  margin-top: 5px;
+  background: #1c1cff;
+  color: #fff;
+  border: 2px solid #f3f315;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #1c1cff, 0 0 20px #f3f315 inset;
+  cursor: pointer;
+}
+
+/* SHAKE */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* PANIC MODE */
+.panic {
+  animation: flashRed 0.5s infinite;
+}
+
+@keyframes flashRed {
+  0% { background: rgb(66,16,192); } /* kotak biru neon */
+  50% { background: #ff073a; } /* flash merah */
+  100% { background: rgb(66,16,192); }
+}
